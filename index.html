@@ -1496,8 +1496,18 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
       setSave("Загружаю…");
       let first = true;
       if (unsub) unsub();
-      unsub = docRef.onSnapshot(snap => {
-        if (snap.metadata.hasPendingWrites) return;
+      let syncTimer = null;
+      const showSync = snap => {
+        clearTimeout(syncTimer);
+        if (!snap.metadata.fromCache) { setSave("Всё сохранено"); return; }
+        if (!navigator.onLine) { setSave("Нет сети — показываю сохранённое"); return; }
+        setSave("Синхронизирую…");
+        syncTimer = setTimeout(() => setSave("Не получается связаться с сервером — изменения сохранятся, когда связь появится"), 15000);
+      };
+      window.addEventListener("online", () => setSave("Синхронизирую…"));
+      window.addEventListener("offline", () => setSave("Нет сети — показываю сохранённое"));
+      unsub = docRef.onSnapshot({ includeMetadataChanges: true }, snap => {
+        if (snap.metadata.hasPendingWrites) { setSave("Сохраняю…"); return; }
         if (snap.exists) {
           const d = snap.data();
           const incoming = JSON.stringify({ tasks: d.tasks || [], cats: d.cats || [], catMeta: d.catMeta || {} });
@@ -1505,9 +1515,9 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
             state = { tasks: (d.tasks || []).map(t => ({ ...t })), cats: Array.isArray(d.cats) ? d.cats : [], catMeta: d.catMeta || {} }; saveLocal();
             if (!document.getElementById("dlg").open && !drag) render();
           }
-        } else if (first && state.tasks.length) { flush(); }
-        first = false;
-        setSave(snap.metadata.fromCache ? "Нет сети — показываю сохранённое" : "Всё сохранено");
+        } else if (first && !snap.metadata.fromCache && state.tasks.length) { flush(); }
+        if (!snap.metadata.fromCache) first = false;
+        showSync(snap);
       }, e => setSave("Ошибка базы: " + (e.code || e.message) + ". Проверь правила Firestore."));
     });
   }
