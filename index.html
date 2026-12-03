@@ -411,7 +411,7 @@ dialog{max-height:92vh;overflow:auto}
 .ev,.bgev,.pillw,.mpills .pillw{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .dragging-src{opacity:.35}
-.ghost{z-index:50;pointer-events:none;overflow:visible!important;box-shadow:0 12px 28px rgba(20,30,60,.3);transform:rotate(-1.5deg);opacity:.95;border-radius:10px;background:var(--c);color:var(--fg)}
+.dragghost{z-index:50;pointer-events:none;overflow:visible!important;box-shadow:0 12px 28px rgba(20,30,60,.3);transform:rotate(-1.5deg);opacity:.95;border-radius:10px;background:var(--c);color:var(--fg)}
 .ghost-tip{position:absolute;left:0;top:-26px;background:var(--btn);color:var(--on-btn);font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;white-space:nowrap}
 .ghost-tip:empty{display:none}
 .drop-hl{background:color-mix(in srgb,var(--ring) 14%,transparent)!important;box-shadow:inset 0 0 0 2px var(--ring)}
@@ -567,7 +567,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
 .ev .evmain b,.ev .evmain span{background:var(--plate,transparent);border-radius:6px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;align-self:flex-start;max-width:100%}
 .ev .evmain.row .evt{background:var(--plate,transparent);color:var(--ink);text-shadow:none}
 .series .sx{background:var(--plate,transparent);border-radius:12px;padding:6px 10px}
-.ghost .evmain b,.ghost .main{background:var(--plate,transparent)}
+.dragghost .evmain b,.dragghost .main{background:var(--plate,transparent)}
 .bgev .bglbl b{background:var(--plate-bg);border-radius:6px;padding:0 6px;color:#2A1E1A}
 .evhead{background:var(--plate-bg);border-radius:12px;color:#2A1E1A;margin:2px}
 .evhead .evtime,.evhead .evcat{color:#7A5E52}
@@ -888,6 +888,64 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
 .acctrow .acct{width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--raised);font-weight:800;flex:none}
 .acctrow .acct img{width:100%;height:100%;object-fit:cover}
 #acctDlg .sheet{gap:12px}
+
+/* ===== projects ===== */
+.projgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:22px}
+.projcard{display:flex;flex-direction:column;text-align:left;padding:0;border:2.5px solid var(--stroke);border-radius:22px;background:var(--surface);box-shadow:4px 5px 0 var(--stroke);overflow:hidden;color:var(--ink);min-height:200px}
+.projcard:hover{transform:translateY(-2px)}
+.projcard.arch{opacity:.6}
+.pcov{display:flex;align-items:center;padding:0 16px;height:84px;border-bottom:2.5px solid var(--stroke)}
+.pemo{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(255,253,248,.95);border:2px solid #2A1E1A;font-size:28px;line-height:1}
+.pbody{display:flex;flex-direction:column;gap:6px;padding:12px 16px 16px}
+.pbody b{font-size:20px;font-weight:800;line-height:1.2}
+.pbody small{font-size:14px;color:var(--muted)}
+.pbar{display:block;height:10px;border-radius:6px;background:var(--raised);border:1.5px solid var(--stroke);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--pc,#2F9A5E)}
+.pbar.big{height:14px;max-width:420px}
+.addproj{align-items:center;justify-content:center;border-style:dashed;box-shadow:none;background:transparent;font-weight:800;font-size:18px;color:var(--muted)}
+.pempty{gap:12px;padding:30px 22px}
+.pempty b{font-size:20px;color:var(--ink)}
+.pempty span{max-width:460px}
+.bhead{display:flex;gap:16px;align-items:stretch;background:var(--surface);border:2.5px solid var(--stroke);border-radius:24px;box-shadow:4px 5px 0 var(--stroke);padding:14px;margin-bottom:20px;flex-wrap:wrap}
+.bcov{width:110px;min-height:110px;border-radius:18px;border:2px solid var(--stroke);display:grid;place-items:center;flex:none}
+.binfo{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bback{height:34px;padding:0 6px;font-size:14px;color:var(--muted)}
+.bname{font-size:26px;font-weight:800;line-height:1.15}
+.bdl{font-size:15px;font-weight:700;color:var(--pc)}
+.bdl.late{color:#D23A62}
+.binfo small{font-size:14px;color:var(--muted)}
+.binfo .pbar{width:100%}
+.bacts{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.bacts .b{height:42px;font-size:14px}
+@media (max-width:620px){.bacts{flex-direction:row;width:100%}.bacts .b{flex:1}.bcov{width:78px;min-height:78px}}
+.pevs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pev{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px dashed color-mix(in srgb,var(--c) 70%,var(--surface));background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:14px;padding:8px 14px;color:var(--ink);text-align:left}
+.pev b{font-size:15px}.pev small{font-size:13px;color:var(--muted)}
+.pcols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:14px;overflow-x:auto;padding:4px 6px 14px 2px;align-items:start;scroll-snap-type:x proximity}
+@media (max-width:620px){.pcols{grid-auto-columns:84%}}
+.pcol{scroll-snap-align:start;background:var(--surface);border:2.5px solid var(--stroke);border-radius:22px;box-shadow:3px 4px 0 var(--stroke);padding:12px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.pcol.donecol{background:color-mix(in srgb,#2F9A5E 9%,var(--surface))}
+.pcolhead{display:flex;align-items:center;gap:6px}
+.dmark{width:22px;height:22px;border-radius:50%;background:#2F9A5E;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.pcolname{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:18px;font-weight:800;color:var(--ink);padding:4px 2px;border-radius:8px}
+.pcolname:focus{outline:2px solid var(--ring);background:var(--bg)}
+.pcnt{font-size:13px;font-weight:800;min-width:26px;height:26px;border-radius:13px;background:var(--raised);display:grid;place-items:center;padding:0 8px;color:var(--muted)}
+.pcoldel{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--muted);font-size:20px;flex:none}
+.pcoldel:hover{background:var(--raised);color:#D23A62}
+.pcolbody{display:flex;flex-direction:column;gap:10px;min-height:40px}
+.pcolempty{border:1.5px dashed var(--dash);border-radius:14px;padding:16px;text-align:center;color:var(--muted);font-size:14px}
+.pcoladd{height:44px;border-radius:14px;border:1.5px dashed var(--dash);background:transparent;color:var(--muted);font-weight:700;font-size:15px}
+.pcoladd:hover{color:var(--ink);background:var(--bg)}
+.pcol.addcol{align-items:center;justify-content:center;border-style:dashed;box-shadow:none;background:transparent;font-weight:800;font-size:17px;color:var(--muted);min-height:120px}
+.pcol .card{cursor:grab}
+.emojis{display:flex;flex-wrap:wrap;gap:6px}
+.emo{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-size:22px;line-height:1;padding:0}
+.emo[aria-checked="true"]{border-color:var(--stroke);background:var(--raised)}
+.pdate{height:48px;border-radius:14px;border:1.5px solid var(--dash);background:var(--bg);padding:0 12px;color:var(--ink);font:inherit;font-size:16px}
+.chip.projchip{opacity:1;background:color-mix(in srgb,var(--c) 16%,var(--surface));border:2px solid color-mix(in srgb,var(--c) 70%,var(--surface));color:var(--ink)}
+.chip.projchip[aria-pressed="true"]{border-color:var(--stroke);box-shadow:2px 3px 0 var(--stroke)}
+.colchips{flex-basis:100%;margin-top:4px}
+.colchips .chip{height:32px;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -989,6 +1047,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
         <button class="tab" role="tab" data-view="week">Неделя</button>
         <button class="tab" role="tab" data-view="month">Месяц</button>
         <button class="tab" role="tab" data-view="inbox">Задачи</button>
+        <button class="tab" role="tab" data-view="projects">Проекты</button>
       </div>
       <span class="sp"></span>
       <div class="nav" id="nav">
@@ -1075,6 +1134,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
       <div class="chips" id="fDur"></div>
       <div class="picker" id="fEndPick" hidden></div>
     </div>
+    <div class="grp" id="projGrp" hidden><span class="glbl">Проект</span><div class="chips" id="fProj" role="group" aria-label="Проект"></div></div>
     <div class="grp"><span class="glbl">Категория</span><div class="chips" id="fCats" role="group" aria-label="Категория"></div>
       <div class="newcat" id="newCat" hidden>
         <input type="text" id="ncName" maxlength="30" placeholder="Название категории" aria-label="Название новой категории">
@@ -1112,6 +1172,29 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
       <span class="sp"></span>
       <button type="button" class="b" id="fCancel">Отмена</button>
       <button type="submit" class="b primary" id="fSave">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="projDlg" aria-labelledby="projTitle">
+  <form class="sheet" id="projForm" method="dialog" autocomplete="off">
+    <h2 id="projTitle">Новый проект</h2>
+    <label class="field">Название
+      <input type="text" id="pName" maxlength="60" placeholder="Например, Новый год" required>
+    </label>
+    <div class="grp"><span class="glbl">Значок</span><div class="emojis" id="pEmojis" role="radiogroup" aria-label="Значок"></div></div>
+    <div class="grp"><span class="glbl">Цвет</span><div class="swatches sm" id="pColors"></div></div>
+    <div class="grp"><span class="glbl">Узор обложки</span><div class="patlist" id="pPats"></div></div>
+    <div class="grp"><span class="glbl">Срок</span>
+      <div class="trow"><input type="date" id="pDeadline" class="pdate" aria-label="Срок проекта"><button type="button" class="chip plain" id="pNoDl">Без срока</button></div>
+      <p class="hint">Срок появится в календаре, а на доске будет обратный отсчёт.</p>
+    </div>
+    <div class="grp" id="pTplGrp"><span class="glbl">Колонки доски</span><div class="chips" id="pTpls"></div></div>
+    <p class="err" id="pErr"></p>
+    <div class="acts">
+      <button type="button" class="b danger" id="pDel" hidden>Удалить</button>
+      <span class="sp"></span>
+      <button type="button" class="b" id="pCancel">Отмена</button>
+      <button type="submit" class="b primary">Сохранить</button>
     </div>
   </form>
 </dialog>
@@ -1449,9 +1532,9 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     setSave("Сохраняю…"); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 500);
   }
   async function flush(){
-    const payload = JSON.stringify({ tasks: state.tasks, cats: state.cats || [], catMeta: state.catMeta || {} });
+    const payload = JSON.stringify({ tasks: state.tasks, cats: state.cats || [], catMeta: state.catMeta || {}, projects: state.projects || [] });
     lastSent = payload;
-    try { const pl = JSON.parse(payload); await docRef.set({ tasks: pl.tasks, cats: pl.cats, catMeta: pl.catMeta, updatedAt: Date.now() }); setSave(navigator.onLine ? "Всё сохранено" : "Нет сети — сохраню, когда появится интернет"); }
+    try { const pl = JSON.parse(payload); await docRef.set({ tasks: pl.tasks, cats: pl.cats, catMeta: pl.catMeta, projects: pl.projects, updatedAt: Date.now() }); setSave(navigator.onLine ? "Всё сохранено" : "Нет сети — сохраню, когда появится интернет"); }
     catch (e) { setSave("Не удалось сохранить: " + (e.code || e.message)); }
   }
   let fbOk = true;
@@ -1510,9 +1593,9 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
         if (snap.metadata.hasPendingWrites) { setSave("Сохраняю…"); return; }
         if (snap.exists) {
           const d = snap.data();
-          const incoming = JSON.stringify({ tasks: d.tasks || [], cats: d.cats || [], catMeta: d.catMeta || {} });
-          if (incoming !== JSON.stringify({ tasks: state.tasks, cats: state.cats || [], catMeta: state.catMeta || {} }) && incoming !== lastSent) {
-            state = { tasks: (d.tasks || []).map(t => ({ ...t })), cats: Array.isArray(d.cats) ? d.cats : [], catMeta: d.catMeta || {} }; saveLocal();
+          const incoming = JSON.stringify({ tasks: d.tasks || [], cats: d.cats || [], catMeta: d.catMeta || {}, projects: d.projects || [] });
+          if (incoming !== JSON.stringify({ tasks: state.tasks, cats: state.cats || [], catMeta: state.catMeta || {}, projects: state.projects || [] }) && incoming !== lastSent) {
+            state = { tasks: (d.tasks || []).map(t => ({ ...t })), cats: Array.isArray(d.cats) ? d.cats : [], catMeta: d.catMeta || {}, projects: Array.isArray(d.projects) ? d.projects : [] }; saveLocal();
             if (!document.getElementById("dlg").open && !drag) render();
           }
         } else if (first && !snap.metadata.fromCache && state.tasks.length) { flush(); }
@@ -1574,6 +1657,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
 
   function itemsOn(k){
     const out = [];
+    (state.projects || []).forEach(p => { if (p.deadline === k && !p.archived) out.push({ id: "pdl_" + p.id, _dl: p.id, text: (p.emoji ? p.emoji + " " : "") + p.name + ": срок", kind: "event", date: k, time: "", end: "", cat: p.cat || allCats()[0].id, created: 0 }); });
     state.tasks.forEach(t => {
       if (t.rep) { if (occurs(t, k)) out.push({ ...t, date: k, done: (t.doneOn || []).includes(k), _occ: true }); }
       else if (t.date === k) out.push(t);
@@ -1584,7 +1668,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     if (t._occ) { const b = find(t.id); b.doneOn = b.doneOn || []; b.doneOn = t.done ? b.doneOn.filter(x => x !== t.date) : b.doneOn.concat(t.date); scheduleSave(); render(); }
     else update(t.id, { done: !t.done });
   }
-  const plain = t => ({ text: t.text, time: t.time || "", end: t.end || "", cat: t.cat, kind: t.kind || "task", evId: t.evId || null, evDate: t.evDate || null, subs: (t.subs || []).map(x => ({ id: uid(), text: x.text, done: false })) });
+  const plain = t => ({ proj: t.proj || null, col: t.col || null, text: t.text, time: t.time || "", end: t.end || "", cat: t.cat, kind: t.kind || "task", evId: t.evId || null, evDate: t.evDate || null, subs: (t.subs || []).map(x => ({ id: uid(), text: x.text, done: false })) });
   function detach(base, k, patch){
     base.skip = (base.skip || []).concat(k);
     const n = { id: uid(), created: Date.now(), done: (base.doneOn || []).includes(k), ...plain(base), date: k, ...patch };
@@ -1625,7 +1709,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     const seen = new Set(), out = [];
     for (let i = 0; i < 31 && out.length < 10; i++) {
       const k = key(addDays(parse(from), i));
-      itemsOn(k).filter(isEv).forEach(e => { const id = e.id + "|" + (e.rep ? "" : k); if (seen.has(e.id) && e.rep) return; if (seen.has(id)) return; seen.add(e.id); seen.add(id); out.push({ e, k }); });
+      itemsOn(k).filter(x => isEv(x) && !x._dl).forEach(e => { const id = e.id + "|" + (e.rep ? "" : k); if (seen.has(e.id) && e.rep) return; if (seen.has(id)) return; seen.add(e.id); seen.add(id); out.push({ e, k }); });
     }
     if (fEv && !out.some(o => o.e.id === fEv && (!fEvDate || o.k === fEvDate))) {
       const base = find(fEv); if (base) out.unshift({ e: base, k: fEvDate || base.date });
@@ -1732,7 +1816,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
   };
   function formData(){
     const end = computedEnd();
-    return { text: $("fText").value.trim(), time: fStart || "", end: fStart ? end : "", cat: fCat, kind: fKind, evId: fKind === "task" ? fEv : null, evDate: fKind === "task" && fEv ? fEvDate : null, subs: true ? fSubs.filter(x => x.text.trim()).map(x => ({ id: uid(), text: x.text.trim(), done: false })) : [] };
+    return { text: $("fText").value.trim(), time: fStart || "", end: fStart ? end : "", cat: fCat, kind: fKind, proj: fProj || null, col: fProj ? (fCol || null) : null, evId: fKind === "task" ? fEv : null, evDate: fKind === "task" && fEv ? fEvDate : null, subs: true ? fSubs.filter(x => x.text.trim()).map(x => ({ id: uid(), text: x.text.trim(), done: false })) : [] };
   }
   $("cbGo").onclick = () => {
     const d = formData(); if (!d.text) { $("fErr").textContent = "Сначала дай название."; return; }
@@ -1924,6 +2008,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
   };
 
   function openDialog(t, preset = {}){
+    if (t && t._dl) { view = "projects"; curProj = t._dl; window.scrollTo(0, 0); render(); return; }
     editing = t ? t.id : null;
     editOcc = t && t._occ ? t.date : null;
     const base0 = t ? find(t.id) : null;
@@ -1949,6 +2034,8 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     $("fDel").hidden = !t;
     $("fErr").textContent = "";
     fCat = t ? t.cat : (preset.cat || fCat);
+    fProj = t ? (t.proj || null) : (preset.proj || null); fCol = t ? (t.col || null) : (preset.col || null);
+    renderProjChips();
     if (!allCats().some(c => c.id === fCat)) fCat = allCats()[0].id;
     fEv = t ? (t.evId || null) : (preset.evId || null);
     fEvDate = t ? (t.evDate || (t.evId ? t.date : null)) : (preset.evDate || (preset.evId ? preset.date : null));
@@ -2027,7 +2114,10 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     const evName = t.evId ? (state.tasks.find(e => e.id === t.evId) || {}).text : null;
     let evWhen = "";
     if (evName && t.evDate && t.evDate !== t.date) { const d = parse(t.evDate); evWhen = " (" + DW[(d.getDay() + 6) % 7].toLowerCase() + " " + d.getDate() + " " + MS[d.getMonth()] + ")"; }
-    const sub = [tabbed ? "" : timeLabel(t), evName ? "к событию «" + evName + "»" + evWhen : "", cat.name.toLowerCase()].filter(Boolean).join(", ");
+    const pj = t.proj ? projOf(t.proj) : null;
+    let dShort = "";
+    if (pj && view === "projects" && t.date) { const dd = parse(t._occ ? t.date : t.date); dShort = DW[(dd.getDay() + 6) % 7].toLowerCase() + " " + dd.getDate() + " " + MS[dd.getMonth()]; }
+    const sub = [dShort, tabbed ? "" : timeLabel(t), pj && view !== "projects" ? (pj.emoji || "") + " " + pj.name : "", evName ? "к событию «" + evName + "»" + evWhen : "", cat.name.toLowerCase()].filter(Boolean).join(", ");
     const main = el("button", { class: "main", title: tapDone ? "Нажми, чтобы отметить выполненной" : "", "aria-label": (tapDone ? (t.done ? "Вернуть в работу: " : "Выполнено: ") : "Изменить: ") + t.text + (t.time ? ", " + timeLabel(t) : ""), onclick: () => tapDone ? toggleDone(t) : openDialog(t) },
       el("span", { class: "ttl", text: t.text }), el("span", { class: "sub" }, t.rep ? svg(REP_ICON) : null, sub));
     c.append(chk);
@@ -2429,6 +2519,10 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
       const me = addDays(monthStart, 34);
       document.getElementById("hWd").textContent = "5 недель" + (me.getFullYear() !== new Date().getFullYear() ? ", " + me.getFullYear() : "");
       document.getElementById("hDate").textContent = monthStart.getDate() + " " + MS[monthStart.getMonth()] + " – " + me.getDate() + " " + MS[me.getMonth()];
+    } else if (view === "projects") {
+      const p = curProj && projOf(curProj);
+      document.getElementById("hWd").textContent = p ? "Проект" : "Мои проекты";
+      document.getElementById("hDate").textContent = p ? p.name : "Проекты";
     } else if (view === "inbox") {
       document.getElementById("hWd").textContent = "Все задачи";
       document.getElementById("hDate").textContent = "Задачи";
@@ -2438,26 +2532,29 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
       document.getElementById("hDate").textContent = sd.getDate() + " " + MF[sd.getMonth()];
     }
     document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === view)));
-    document.getElementById("nav").style.visibility = view === "inbox" ? "hidden" : "visible";
-    document.getElementById("fabLbl").textContent = view === "inbox" ? "Добавить задачу" : "Добавить в расписание";
+    document.getElementById("nav").style.visibility = view === "inbox" || view === "projects" ? "hidden" : "visible";
+    document.getElementById("fabLbl").textContent = view === "projects" ? (curProj ? "Задача в проект" : "Новый проект") : view === "inbox" ? "Добавить задачу" : "Добавить в расписание";
     paintTitle();
-    document.body.classList.toggle("wide", view === "week" || view === "month");
+    document.body.classList.toggle("wide", view === "week" || view === "month" || view === "projects");
     const root = document.getElementById("view"); root.innerHTML = "";
-    if (view === "day") renderDay(root); else if (view === "week") renderWeek(root); else if (view === "month") renderMonth(root); else renderInbox(root);
+    if (view === "day") renderDay(root); else if (view === "week") renderWeek(root); else if (view === "month") renderMonth(root); else if (view === "projects") renderProjects(root); else renderInbox(root);
   }
 
   // ---------- events ----------
-  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { window.scrollTo(0, 0); view = b.dataset.view; if (view === "week") weekStart = monday(parse(selected)); if (view === "month") monthStart = monday(parse(selected)); render(); });
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { window.scrollTo(0, 0); view = b.dataset.view; if (view === "projects") curProj = null; if (view === "week") weekStart = monday(parse(selected)); if (view === "month") monthStart = monday(parse(selected)); render(); });
   document.getElementById("prev").onclick = () => { if (view === "month") { monthStart = addDays(monthStart, -28); selected = key(monthStart); render(); return; } if (view === "week") { weekStart = addDays(weekStart, -7); selected = key(weekStart); } else selected = key(addDays(parse(selected), -1)); render(); };
   document.getElementById("next").onclick = () => { if (view === "month") { monthStart = addDays(monthStart, 28); selected = key(monthStart); render(); return; } if (view === "week") { weekStart = addDays(weekStart, 7); selected = key(weekStart); } else selected = key(addDays(parse(selected), 1)); render(); };
   document.getElementById("toToday").onclick = () => { selected = todayKey(); weekStart = monday(new Date()); monthStart = monday(new Date()); render(); };
-  document.getElementById("fab").onclick = () => openDialog(null, view === "inbox" ? { date: "" } : { date: selected });
+  document.getElementById("fab").onclick = () => {
+    if (view === "projects") { const p = curProj && projOf(curProj); if (p) openDialog(null, { date: "", proj: p.id, col: p.cols[0].id, cat: p.cat }); else openProj(null); return; }
+    openDialog(null, view === "inbox" ? { date: "" } : { date: selected });
+  };
 
 
 
   // ---------- data transfer ----------
   const dataDlg = document.getElementById("dataDlg");
-  function openData(){ document.getElementById("dataText").value = JSON.stringify({ planner: 1, tasks: state.tasks, cats: state.cats || [] }); document.getElementById("dataErr").textContent = ""; dataDlg.showModal(); }
+  function openData(){ document.getElementById("dataText").value = JSON.stringify({ planner: 1, tasks: state.tasks, cats: state.cats || [], projects: state.projects || [] }); document.getElementById("dataErr").textContent = ""; dataDlg.showModal(); }
   document.getElementById("dataClose").onclick = () => dataDlg.close();
   document.getElementById("dataCopy").onclick = async () => {
     const ta = document.getElementById("dataText"); ta.select();
@@ -2471,9 +2568,168 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     if (!Array.isArray(list)) { err.textContent = "В тексте нет списка дел."; return; }
     const ids = new Map(state.tasks.map((t, i) => [t.id, i]));
     let added = 0;
+    if (v && Array.isArray(v.projects)) { state.projects = state.projects || []; v.projects.forEach(p => { if (p && p.id && !state.projects.some(x => x.id === p.id)) state.projects.push(p); }); }
     if (v && Array.isArray(v.cats)) { state.cats = state.cats || []; v.cats.forEach(c => { if (c && c.id && !state.cats.some(x => x.id === c.id)) state.cats.push(c); }); }
     list.forEach(t => { if (!t || !t.id || !t.text) return; if (ids.has(t.id)) state.tasks[ids.get(t.id)] = t; else { state.tasks.push(t); added++; } });
     scheduleSave(); render(); dataDlg.close(); toast("Загружено дел: " + list.length);
+  };
+
+
+  // ---------- projects ----------
+  let curProj = null, fProj = null, fCol = null;
+  const EMOJIS = ["🎄","🎁","🎉","✈️","🏠","💍","🎂","📚","💼","🛒","🎨","🏃","🌱","❤️","⭐","🧳"];
+  const TPLS = [["basic","Сделать · В процессе · Готово",["Нужно сделать","В процессе","Готово"]],["plan","Идеи · Купить · Сделать · Готово",["Идеи","Купить","Сделать","Готово"]],["trip","До · В дороге · После · Готово",["До поездки","В дороге","После","Готово"]]];
+  const projOf = id => (state.projects || []).find(p => p.id === id);
+  const projTasks = p => state.tasks.filter(t => t.proj === p.id);
+  function doneCol(p){ return p.cols.find(c => c.done); }
+  function colOf(t, p){ const dc = doneCol(p); if (t.done && dc) return dc.id; const c = p.cols.find(c => c.id === t.col && !c.done); return c ? c.id : (p.cols.find(c => !c.done) || p.cols[0]).id; }
+  function moveToCol(t, colId){
+    const p = projOf(t.proj); if (!p) return; const c = p.cols.find(x => x.id === colId); if (!c) return;
+    const b = find(t.id); if (!b) return;
+    if (c.done) b.done = true; else { b.done = false; b.col = c.id; }
+    scheduleSave(); render(); toast("Перенесено в «" + c.name + "»");
+  }
+  function daysLeft(k){ const a = parse(todayKey()), b = parse(k); return Math.round((b - a) / 864e5); }
+  function dlText(p){
+    if (!p.deadline) return "без срока";
+    const n = daysLeft(p.deadline), d = parse(p.deadline), ds = d.getDate() + " " + MF[d.getMonth()];
+    if (n > 1) return "до " + ds + ", осталось " + n + " " + plural(n, "день", "дня", "дней");
+    if (n === 1) return "срок завтра, " + ds; if (n === 0) return "срок сегодня";
+    return "срок прошёл " + Math.abs(n) + " " + plural(Math.abs(n), "день", "дня", "дней") + " назад";
+  }
+  function progress(p){ const ts = projTasks(p).filter(isTask); return [ts.filter(t => t.done).length, ts.length]; }
+  function projCover(p){ return patternCSS(p.pat || "solid", p.color || "#D63441"); }
+  function renderProjChips(){
+    const g = $("projGrp"), box = $("fProj"); const ps = (state.projects || []).filter(p => !p.archived || p.id === fProj);
+    g.hidden = !ps.length; box.innerHTML = ""; if (!ps.length) return;
+    const none = el("button", { type: "button", class: "chip plain", "aria-pressed": String(!fProj), text: "Без проекта", onclick: () => { fProj = null; fCol = null; renderProjChips(); } });
+    box.append(none);
+    ps.forEach(p => { const b = el("button", { type: "button", class: "chip projchip", "aria-pressed": String(fProj === p.id), text: (p.emoji ? p.emoji + " " : "") + p.name, onclick: () => { fProj = p.id; if (!p.cols.some(c => c.id === fCol && !c.done)) fCol = (p.cols.find(c => !c.done) || p.cols[0]).id; renderProjChips(); } }); b.style.setProperty("--c", p.color || "#D63441"); box.append(b); });
+    if (fProj) { const p = projOf(fProj); if (p) { const cs = el("div", { class: "chips colchips" }); p.cols.filter(c => !c.done).forEach(c => cs.append(el("button", { type: "button", class: "chip plain", "aria-pressed": String((fCol || p.cols[0].id) === c.id), text: c.name, onclick: () => { fCol = c.id; renderProjChips(); } }))); box.append(cs); } }
+  }
+
+  function renderProjects(root){
+    const p = curProj && projOf(curProj);
+    if (p) return renderBoard(root, p);
+    const ps = state.projects || [];
+    const active = ps.filter(x => !x.archived), arch = ps.filter(x => x.archived);
+    if (!ps.length) {
+      root.append(el("div", { class: "empty pempty" }, el("b", { text: "Проектов пока нет" }), el("span", { text: "Проект — это отдельная доска для большого дела: Новый год, переезд, отпуск. Внутри — свои задачи по колонкам, а задачи с датой появятся и в календаре." }), el("button", { class: "b primary", text: "+ Создать проект", onclick: () => openProj(null) })));
+      return;
+    }
+    const grid = el("div", { class: "projgrid" });
+    const mk = x => {
+      const [d, n] = progress(x);
+      const c = el("button", { class: "projcard" + (x.archived ? " arch" : ""), onclick: () => { curProj = x.id; window.scrollTo(0, 0); render(); } },
+        el("span", { class: "pcov" }, el("span", { class: "pemo", text: x.emoji || "📌" })),
+        el("span", { class: "pbody" }, el("b", { text: x.name }), el("small", { text: dlText(x) }),
+          el("span", { class: "pbar" }, el("i", { style: "width:" + (n ? d / n * 100 : 0) + "%" })), el("small", { class: "pcount", text: n ? d + " из " + n + " " + plural(n, "задачи", "задач", "задач") + " готово" : "задач пока нет" })));
+      c.querySelector(".pcov").style.background = projCover(x);
+      c.style.setProperty("--pc", x.color || "#D63441");
+      return c;
+    };
+    active.forEach(x => grid.append(mk(x)));
+    grid.append(el("button", { class: "projcard addproj", onclick: () => openProj(null) }, el("span", { text: "+ Новый проект" })));
+    root.append(grid);
+    if (arch.length) { root.append(sectionTitleM("Архив")); const g2 = el("div", { class: "projgrid" }); arch.forEach(x => g2.append(mk(x))); root.append(g2); }
+  }
+
+  function renderBoard(root, p){
+    const [d, n] = progress(p);
+    const head = el("div", { class: "bhead" });
+    head.style.setProperty("--pc", p.color || "#D63441");
+    const cov = el("div", { class: "bcov" }, el("span", { class: "pemo", text: p.emoji || "📌" }));
+    cov.style.background = projCover(p);
+    const info = el("div", { class: "binfo" },
+      el("button", { class: "b ghost bback", text: "← Все проекты", onclick: () => { curProj = null; render(); } }),
+      el("b", { class: "bname", text: p.name }),
+      el("span", { class: "bdl" + (p.deadline && daysLeft(p.deadline) < 0 ? " late" : ""), text: dlText(p) }),
+      el("span", { class: "pbar big" }, el("i", { style: "width:" + (n ? d / n * 100 : 0) + "%" })),
+      el("small", { text: n ? "Готово " + d + " из " + n : "Добавь первые задачи" }));
+    const acts = el("div", { class: "bacts" },
+      el("button", { class: "b", text: "✎ Изменить", onclick: () => openProj(p) }),
+      el("button", { class: "b", text: p.archived ? "Вернуть из архива" : "В архив", onclick: () => { p.archived = !p.archived; scheduleSave(); toast(p.archived ? "Проект в архиве" : "Проект снова активен"); render(); } }));
+    head.append(cov, info, acts);
+    root.append(head);
+
+    const evs = projTasks(p).filter(isEv);
+    if (evs.length) {
+      root.append(sectionTitle("События проекта"));
+      root.append(el("div", { class: "pevs" }, evs.sort((a, b) => (a.date || "9").localeCompare(b.date || "9")).map(e => { const c = catOf(e.cat); const dd = e.date ? parse(e.date) : null; const b = el("button", { class: "pev", onclick: () => openDialog(e) }, el("b", { text: e.text }), el("small", { text: (dd ? DW[(dd.getDay() + 6) % 7].toLowerCase() + " " + dd.getDate() + " " + MS[dd.getMonth()] : "без даты") + (e.time ? ", " + timeLabel(e) : "") })); b.style.setProperty("--c", c.c); return b; })));
+    }
+
+    const cols = el("div", { class: "pcols" });
+    const ts = projTasks(p).filter(isTask);
+    p.cols.forEach((c, i) => {
+      const list = ts.filter(t => colOf(t, p) === c.id).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || sortT(a, b));
+      const col = el("div", { class: "pcol" + (c.done ? " donecol" : ""), "data-col": c.id, "data-name": c.name });
+      const nameIn = el("input", { class: "pcolname", value: c.name, maxlength: "30", "aria-label": "Название колонки" });
+      nameIn.onchange = () => { const v = nameIn.value.trim(); if (v) { c.name = v; scheduleSave(); } else nameIn.value = c.name; };
+      const hd = el("div", { class: "pcolhead" }, c.done ? el("span", { class: "dmark", text: "✓" }) : null, nameIn, el("span", { class: "pcnt", text: list.length }));
+      if (p.cols.length > 1) hd.append(el("button", { class: "pcoldel", title: "Удалить колонку", "aria-label": "Удалить колонку " + c.name, text: "×", onclick: () => {
+        const rest = p.cols.filter(x => x.id !== c.id); if (!confirm("Удалить колонку «" + c.name + "»?" + (list.length ? " Задачи из неё перейдут в «" + rest[0].name + "»." : ""))) return;
+        list.forEach(t => { const b = find(t.id); if (b) { b.col = rest.find(x => !x.done) ? rest.find(x => !x.done).id : rest[0].id; if (c.done) b.done = false; } });
+        p.cols = rest; scheduleSave(); render(); } }));
+      col.append(hd);
+      const body = el("div", { class: "pcolbody" });
+      if (!list.length) body.append(el("div", { class: "pcolempty", text: c.done ? "Перетащи сюда готовое" : "Пусто" }));
+      list.forEach(t => { const cd = card(t, { outline: true }); makeDraggable(cd, t, "pill"); body.append(cd); });
+      col.append(body);
+      if (!c.done) col.append(el("button", { class: "pcoladd", text: "+ Задача", onclick: () => openDialog(null, { date: "", proj: p.id, col: c.id, cat: p.cat }) }));
+      cols.append(col);
+    });
+    cols.append(el("button", { class: "pcol addcol", onclick: () => { const id = "k_" + uid(); const di = p.cols.findIndex(c => c.done); const nc = { id, name: "Новая колонка" }; if (di >= 0) p.cols.splice(di, 0, nc); else p.cols.push(nc); scheduleSave(); render(); setTimeout(() => { const x = document.querySelector('.pcol[data-col="' + id + '"] .pcolname'); if (x) { x.focus(); x.select(); } }, 50); } }, el("span", { text: "+ Колонка" })));
+    root.append(cols);
+    root.append(el("p", { class: "wg-tip", text: "Перетаскивай задачи между колонками. Задачи с датой видны и в календаре. Название колонки можно изменить, нажав на него." }));
+  }
+
+  // project dialog
+  const projDlg = document.getElementById("projDlg");
+  let pEdit = null, pEmoji = "🎄", pColor = "#D63441", pPat = "solid", pTpl = "basic", pDl = "";
+  function renderProjForm(){
+    const eb = $("pEmojis"); eb.innerHTML = "";
+    EMOJIS.forEach(e => eb.append(el("button", { type: "button", class: "emo", role: "radio", "aria-checked": String(pEmoji === e), text: e, onclick: () => { pEmoji = e; renderProjForm(); } })));
+    const cb = $("pColors"); cb.innerHTML = "";
+    PALETTE.forEach(col => { const b = el("button", { type: "button", class: "sw", title: col, "aria-label": "Цвет " + col, "aria-checked": String(pColor === col), onclick: () => { pColor = col; renderProjForm(); } }); b.style.background = col; cb.append(b); });
+    const pb = $("pPats"); pb.innerHTML = "";
+    PATS.forEach(([pid, pname]) => { const b = el("button", { type: "button", class: "patopt", "aria-checked": String(pPat === pid), onclick: () => { pPat = pid; renderProjForm(); } }, el("i"), el("small", { text: pname })); b.querySelector("i").style.background = patternCSS(pid, pColor); pb.append(b); });
+    $("pDeadline").value = pDl || ""; $("pNoDl").setAttribute("aria-pressed", String(!pDl));
+    const tb = $("pTpls"); tb.innerHTML = "";
+    TPLS.forEach(([id, name]) => tb.append(el("button", { type: "button", class: "chip plain", "aria-pressed": String(pTpl === id), text: name, onclick: () => { pTpl = id; renderProjForm(); } })));
+  }
+  function openProj(p){
+    pEdit = p ? p.id : null;
+    $("projTitle").textContent = p ? "Изменить проект" : "Новый проект";
+    $("pName").value = p ? p.name : "";
+    pEmoji = p ? (p.emoji || "📌") : "🎄"; pColor = p ? (p.color || "#D63441") : "#D63441"; pPat = p ? (p.pat || "solid") : "candy"; pDl = p ? (p.deadline || "") : ""; pTpl = "basic";
+    $("pTplGrp").hidden = !!p; $("pDel").hidden = !p; $("pErr").textContent = "";
+    renderProjForm(); projDlg.showModal(); setTimeout(() => $("pName").focus(), 30);
+  }
+  $("pDeadline").addEventListener("change", () => { pDl = $("pDeadline").value || ""; $("pNoDl").setAttribute("aria-pressed", String(!pDl)); });
+  $("pDeadline").addEventListener("click", () => { try { $("pDeadline").showPicker(); } catch (e) {} });
+  $("pNoDl").onclick = () => { pDl = ""; renderProjForm(); };
+  $("pCancel").onclick = () => projDlg.close();
+  projDlg.addEventListener("click", e => { if (e.target === projDlg) projDlg.close(); });
+  $("pDel").onclick = () => {
+    const p = projOf(pEdit); if (!p) return; const n = projTasks(p).length;
+    if (!confirm("Удалить проект «" + p.name + "»?" + (n ? " " + n + " " + plural(n, "дело останется", "дела останутся", "дел останутся") + " в календаре и списке задач, просто без проекта." : ""))) return;
+    state.tasks.forEach(t => { if (t.proj === p.id) { t.proj = null; t.col = null; } });
+    state.projects = state.projects.filter(x => x.id !== p.id); curProj = null; scheduleSave(); projDlg.close(); render(); toast("Проект удалён");
+  };
+  $("projForm").onsubmit = e => {
+    e.preventDefault();
+    const name = $("pName").value.trim(); if (!name) { $("pErr").textContent = "Дай проекту название."; return; }
+    pDl = $("pDeadline").value || pDl || "";
+    state.projects = state.projects || [];
+    if (pEdit) { Object.assign(projOf(pEdit), { name, emoji: pEmoji, color: pColor, pat: pPat, deadline: pDl || null }); }
+    else {
+      const tpl = (TPLS.find(x => x[0] === pTpl) || TPLS[0])[2];
+      const cols = tpl.map((nm, i) => ({ id: "k_" + uid() + i, name: nm, done: i === tpl.length - 1 }));
+      const id = "p_" + uid();
+      state.projects.push({ id, name, emoji: pEmoji, color: pColor, pat: pPat, deadline: pDl || null, cols, created: Date.now() });
+      curProj = id; view = "projects";
+    }
+    scheduleSave(); projDlg.close(); window.scrollTo(0, 0); render();
   };
 
   // ---------- drag & drop ----------
@@ -2494,10 +2750,11 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
   }
   function dropTarget(x, y){
     const elx = document.elementFromPoint(x, y);
-    return elx ? elx.closest(".wg-col, .cell[data-k], .mc[data-k]") : null;
+    return elx ? elx.closest(".wg-col, .cell[data-k], .mc[data-k], .pcol[data-col]") : null;
   }
   function calcDrop(x, y){
     const tg = dropTarget(x, y); if (!tg) return null;
+    if (tg.dataset.col) return { tg, col: tg.dataset.col, colName: tg.dataset.name };
     if (tg.classList.contains("wg-col")) {
       const r = tg.getBoundingClientRect(), H_ = Number(tg.dataset.h), mh = Number(tg.dataset.minh);
       const yy = y - r.top - drag.grabY;
@@ -2507,6 +2764,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     return { tg, date: tg.dataset.k, start: null };
   }
   function makeDraggable(node, t, kind){
+    if (t && t._dl) return;
     node.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
       e.stopPropagation();
@@ -2519,7 +2777,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
   function startDrag(x, y){
     const n = drag.node, r = n.getBoundingClientRect();
     const g = n.cloneNode(true);
-    g.classList.add("ghost");
+    g.classList.add("dragghost");
     g.style.cssText += ";position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;margin:0";
     g.style.setProperty("--c", n.style.getPropertyValue("--c")); g.style.setProperty("--pat", n.style.getPropertyValue("--pat")); g.style.setProperty("--plate", n.style.getPropertyValue("--plate")); g.style.setProperty("--fg", n.style.getPropertyValue("--fg"));
     const tip = el("span", { class: "ghost-tip" }); g.append(tip);
@@ -2534,7 +2792,8 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
     drag.ghost.style.left = (x - drag.dx) + "px"; drag.ghost.style.top = (y - drag.dy) + "px";
     const d = calcDrop(x, y);
     if (hl && (!d || hl !== d.tg)) { hl.classList.remove("drop-hl"); hl = null; }
-    if (d) { hl = d.tg; hl.classList.add("drop-hl"); const dd = parse(d.date); drag.tip.textContent = DW[(dd.getDay() + 6) % 7] + " " + dd.getDate() + (d.start != null ? ", " + hm(Math.max(0, d.start)) : ""); }
+    if (d && d.col) { hl = d.tg; hl.classList.add("drop-hl"); drag.tip.textContent = "→ " + d.colName; }
+    else if (d) { hl = d.tg; hl.classList.add("drop-hl"); const dd = parse(d.date); drag.tip.textContent = DW[(dd.getDay() + 6) % 7] + " " + dd.getDate() + (d.start != null ? ", " + hm(Math.max(0, d.start)) : ""); }
     else drag.tip.textContent = "";
   }
   window.addEventListener("pointermove", e => {
@@ -2555,6 +2814,7 @@ dialog{background:var(--surface);border:2.5px solid var(--stroke);box-shadow:5px
       if (hl) { hl.classList.remove("drop-hl"); hl = null; }
       suppressClick = true; setTimeout(() => suppressClick = false, 50);
       const t = drag.t; drag = null;
+      if (d && d.col) { moveToCol(t, d.col); return; }
       if (d && (d.date !== t.date || (d.start != null && d.start !== mins(t._ot || t.time)))) moveItem(t, d.date, d.start);
       return;
     }
